@@ -1,8 +1,9 @@
 import json,os,re
 W=re.compile(r'[^\W_]+').findall
 def N(s):return[x for x in W(s)if x[0].isupper()and x!='I']
-f=[x for x in os.listdir('/input')if x.endswith('.in')][0]
-a,b,c,e=json.load(open('/input/'+f)).values()
+I=os.environ.get('MAKEFUN_INPUT_DIR','/input');O=os.environ.get('MAKEFUN_OUTPUT_DIR','/output')
+f=[x for x in os.listdir(I)if x.endswith('.in')][0]
+a,b,c,e=json.load(open(I+'/'+f)).values()
 M='happy yay sad sorry tired rest anxious breathe angry vent excited thrilling lonely company bored game'.split()
 w=M[M.index(b)+1]
 g={x.lower()for x in W(e)if len(x)>2}
@@ -21,5 +22,5 @@ s=[]
 for x in q:
  if s and len(s[-1])+1+len(x)<=100:s[-1]+=' '+x
  else:s.append(x)
-os.makedirs('/output',exist_ok=True)
-open('/output/'+f[:-3]+'.out','w').write(json.dumps({'reply':p,'remember':s})+'\n')
+os.makedirs(O,exist_ok=True)
+open(O+'/'+f[:-3]+'.out','w').write(json.dumps({'reply':p,'remember':s})+'\n')
